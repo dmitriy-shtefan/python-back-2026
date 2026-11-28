@@ -1,7 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}Course Details{% endblock %}
+{% block title %}{{ course.title }}{% endblock %}
 
 {% block content %}
-    Course: {{ course.title }}
+    <p><a href="{% url 'courses_list' %}">До каталогу</a></p>
+    <h1>{{ course.title }}</h1>
+    <p class="muted">Старт {{ course.start_date|date:"d.m.Y" }} · Заплановано занять: {{ course.lessons_number }}</p>
+    {{ course.description|linebreaks }}
+
+    {% if is_enrolled %}
+        <p>Ви записані на цей курс. <a href="{% url 'my_courses' %}">Мої курси</a></p>
+    {% elif course.is_active %}
+        <p><a class="button" href="{% url 'course_enrolment' course.pk %}">Записатися на курс</a></p>
+    {% else %}
+        <p>Запис на курс закрито.</p>
+    {% endif %}
+
+    <h2>Уроки</h2>
+    {% if lessons %}
+        <ol>
+            {% for lesson in lessons %}
+                <li><a href="{% url 'lesson_detail' lesson.pk %}">{{ lesson.title }}</a></li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>До курсу ще не додано уроків.</p>
+    {% endif %}
+
+    {% if perms.courses.add_lesson %}
+        <a class="button" href="{% url 'lesson_create' course.pk %}">Додати урок</a>
+    {% endif %}
 {% endblock %}

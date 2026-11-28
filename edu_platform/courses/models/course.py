@@ -14,4 +14,4 @@ class Course(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)   # при створенні курсу зберегти дату та час
 
     def __str__(self):
-        return "## " + self.title + " " + str(self.lessons_number) + " ##"
+        return self.title

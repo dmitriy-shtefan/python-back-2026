@@ -34,9 +34,9 @@ def pickup(request):
 
 
 def report_lost(request):
-    form = LostItemForm()
+    form = LostItemForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        form.save(commit=False)
+        form.save()
         messages.success(request, "Повідомлення про загублену річ збережено.")
         return redirect("report_lost")
 

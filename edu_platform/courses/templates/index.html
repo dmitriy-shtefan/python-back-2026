@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Courses{% endblock %}
-
 {% block content %}
-    <h1>Головна Сторінка!</h1>
+    <h1>Освітня платформа</h1>
+    <p>Оберіть курс, запишіться й повертайтеся до нього зі сторінки «Мої курси».</p>
+    <p><a class="button" href="{% url 'courses_list' %}">Переглянути каталог</a></p>
+
+    {% if courses %}
+        <h2>Відкриті для запису</h2>
+        {% include "includes/course_cards.html" %}
+    {% endif %}
 {% endblock %}

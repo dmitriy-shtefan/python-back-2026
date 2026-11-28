@@ -1,0 +1,15 @@
+{% extends "bureau/base.html" %}
+
+{% block title %}Повідомити про загублену річ{% endblock %}
+
+{% block content %}
+<h1>Повідомити про загублену річ</h1>
+{% for message in messages %}
+  <p role="status">{{ message }}</p>
+{% endfor %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="button" type="submit">Надіслати повідомлення</button>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Запис на курс{% endblock %}
+
+{% block content %}
+    <h1>Запис на курс</h1>
+    {% if course %}<p>{{ course.title }}</p>{% endif %}
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Записатися</button>
+        {% if course %}
+            <a href="{% url 'course_details' course.pk %}">Назад до курсу</a>
+        {% else %}
+            <a href="{% url 'courses_list' %}">До каталогу</a>
+        {% endif %}
+    </form>
+{% endblock %}

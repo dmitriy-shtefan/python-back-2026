@@ -1,13 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}Courses{% endblock %}
+{% block title %}Каталог курсів{% endblock %}
 
 {% block content %}
-    <ul>
-    {% for course in courses %}
-        <li>
-            Title: {{ course.title }}
-        </li>
-    {% endfor %}
-    </ul>
+    <h1>Каталог курсів</h1>
+    {% include "includes/course_cards.html" %}
 {% endblock %}

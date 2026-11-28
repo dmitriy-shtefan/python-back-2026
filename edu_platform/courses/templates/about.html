@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Courses{% endblock %}
+{% block title %}Про платформу{% endblock %}
 
 {% block content %}
-    <h1>Про Нас!</h1>
+    <h1>Про платформу</h1>
+    <p>Тут можна переглядати програми курсів, читати матеріали уроків і записуватися на навчання.</p>
+    <p><a href="{% url 'courses_list' %}">До каталогу курсів</a></p>
 {% endblock %}

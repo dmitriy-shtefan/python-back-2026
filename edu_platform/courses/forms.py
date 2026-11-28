@@ -1,4 +1,5 @@
 from django import forms
+from .models import Course, Enrolment, Lesson
 
 
 class TeacherQuestionForm(forms.Form):
@@ -16,3 +17,31 @@ class TeacherQuestionForm(forms.Form):
             raise forms.ValidationError("Сформулюйте питання без повтору ???.")
 
         return question
+
+
+class EnrolmentForm(forms.ModelForm):
+    class Meta:
+        model = Enrolment
+        fields = ['course']
+
+        labels = {
+            'course': 'Курс'
+        }
+
+    def __init__(self, *args, course=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        courses = Course.objects.filter(is_active=True).order_by("title", "pk")
+        if course is not None:
+            courses = courses.filter(pk=course.pk)
+            self.initial["course"] = course.pk
+            self.fields["course"].disabled = True
+            self.fields["course"].widget = forms.HiddenInput()
+        self.fields["course"].queryset = courses
+
+
+class LessonForm(forms.ModelForm):
+    class Meta:
+        model = Lesson
+        fields = ["title", "description"]
+        labels = {"title": "Назва уроку", "description": "Матеріали уроку"}
+        widgets = {"description": forms.Textarea(attrs={"rows": 8})}

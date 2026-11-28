@@ -1,0 +1,10 @@
+{% extends "catalog/base.html" %}
+{% block title %}Нове бронювання{% endblock %}
+{% block content %}
+    <h1>Забронювати гру</h1>
+    <form class="card form-card" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Надіслати заявку</button>
+    </form>
+{% endblock %}

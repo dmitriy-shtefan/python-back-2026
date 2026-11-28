@@ -1,0 +1,22 @@
+{% extends "catalog/base.html" %}
+{% block title %}Мої бронювання{% endblock %}
+{% block content %}
+    <h1>Мої бронювання</h1>
+    <p><a href="{% url 'catalog:reserve_game' %}">Забронювати гру</a></p>
+    <ul class="records">
+        {% for reservation in reservations %}
+            <li class="card">
+                <h2>{{ reservation.game.title }}</h2>
+                <p>{{ reservation.created_at|date:"d.m.Y H:i" }} · {{ reservation.get_status_display }}</p>
+                {% if reservation.status != "cancelled" %}
+                    <form method="post" action="{% url 'catalog:cancel_reservation' reservation.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Скасувати бронювання</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>У вас ще немає бронювань.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

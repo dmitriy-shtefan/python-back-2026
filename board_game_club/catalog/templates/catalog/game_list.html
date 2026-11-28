@@ -1,0 +1,30 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+    <h1>Каталог ігор</h1>
+    {% if show_queue %}
+        <p><a href="{% url 'catalog:reservation_queue' %}">Черга заявок клубу</a></p>
+    {% endif %}
+    <form method="get" class="search">
+        <label for="search">Назва гри</label>
+        <input id="search" type="search" name="q" value="{{ query }}">
+        <button type="submit">Знайти</button>
+        {% if query %}<a href="{% url 'catalog:game_list' %}">Скинути пошук</a>{% endif %}
+    </form>
+    <ul class="games">
+        {% for game in games %}
+            <li class="card">
+                <h2>{{ game.title }}</h2>
+                <p>До {{ game.max_players }} гравців</p>
+                {% if not game.is_available %}
+                    <p>Недоступна</p>
+                {% elif game.is_reserved %}
+                    <p>Заброньована</p>
+                {% else %}
+                    <a href="{% url 'catalog:reserve_game' %}?game={{ game.pk }}">Забронювати</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Ігор за цим запитом не знайдено.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

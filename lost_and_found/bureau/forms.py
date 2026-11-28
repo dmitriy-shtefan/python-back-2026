@@ -6,7 +6,7 @@ from .models import Item
 class LostItemForm(forms.ModelForm):
     class Meta:
         model = Item
-        fields = ("name", "date")
+        fields = ("name", "place", "date")
         labels = {
             "name": "Назва речі",
             "place": "Місце втрати",

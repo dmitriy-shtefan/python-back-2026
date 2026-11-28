@@ -1,11 +1,23 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Courses{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Освітня платформа{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'courses/site.css' %}">
 </head>
 <body>
-    {% include 'includes/header.html' %}
-    {% block content %}{% endblock %}
+    {% include "includes/header.html" %}
+    <main class="container">
+        {% if messages %}
+            <div role="status">
+                {% for message in messages %}
+                    <p class="notice">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{% extends "catalog/base.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+    <h1>Вхід до клубу</h1>
+    <form class="card form-card" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Увійти</button>
+    </form>
+{% endblock %}
