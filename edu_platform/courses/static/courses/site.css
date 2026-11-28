@@ -1,0 +1,121 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fb;
+    color: #172b42;
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+a {
+    color: #17549b;
+    text-underline-offset: 0.16em;
+}
+
+.container {
+    width: min(100% - 2rem, 64rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #d7e0ed;
+}
+
+.navigation, .account {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.navigation {
+    padding-block: 0.8rem;
+}
+
+.brand {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account {
+    margin-inline-start: auto;
+}
+
+main {
+    padding-block: 1.5rem 3rem;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.card, .form {
+    padding: 1rem;
+    border: 1px solid #d7e0ed;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.card > :first-child, .form > :first-child {
+    margin-top: 0;
+}
+
+.muted {
+    color: #4d6076;
+}
+
+.form {
+    max-width: 36rem;
+}
+
+.form label {
+    display: block;
+    font-weight: 600;
+}
+
+.form :is(input:not([type="hidden"]), select, textarea) {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #879ab2;
+    border-radius: 0.3rem;
+    font: inherit;
+}
+
+.button, button {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: #17549b;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button.link {
+    padding: 0;
+    color: #17549b;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.notice {
+    padding: 0.6rem 0.85rem;
+    background: #e3f2e9;
+    border-radius: 0.3rem;
+}
+
+.errorlist {
+    color: #a32020;
+}

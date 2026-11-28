@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Новий урок{% endblock %}
+
+{% block content %}
+    <h1>Новий урок</h1>
+    <p>Курс «{{ course.title }}»</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зберегти урок</button>
+        <a href="{% url 'course_details' course.pk %}">Скасувати</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Контакти{% endblock %}
+
+{% block content %}
+    <h1>Контакти</h1>
+    <p><a href="{% url 'ask_teacher' %}">Поставити запитання викладачу</a></p>
+    <p><a href="{% url 'about' %}">Про платформу</a></p>
+{% endblock %}

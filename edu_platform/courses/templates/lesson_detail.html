@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'course_details' lesson.course_id %}">До курсу «{{ lesson.course.title }}»</a></p>
+    <h1>{{ lesson.title }}</h1>
+    {% if lesson.description %}
+        {{ lesson.description|linebreaks }}
+    {% else %}
+        <p>Матеріали ще не додано.</p>
+    {% endif %}
+{% endblock %}

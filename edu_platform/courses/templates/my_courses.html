@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Мої курси{% endblock %}
+
+{% block content %}
+    <h1>Мої курси</h1>
+    {% if enrolments %}
+        <div class="grid">
+            {% for enrolment in enrolments %}
+                <article class="card">
+                    <h2><a href="{% url 'course_details' enrolment.course_id %}">{{ enrolment.course.title }}</a></h2>
+                    <p class="muted">Дата запису {{ enrolment.created_at|date:"d.m.Y" }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Ви ще не записані на курси.</p>
+        <a class="button" href="{% url 'courses_list' %}">Обрати курс</a>
+    {% endif %}
+{% endblock %}
