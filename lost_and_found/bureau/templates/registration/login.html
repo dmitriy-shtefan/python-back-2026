@@ -1,0 +1,13 @@
+{% extends "bureau/base.html" %}
+
+{% block title %}Вхід до бюро{% endblock %}
+
+{% block content %}
+<h1>Вхід до бюро</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="button" type="submit">Увійти</button>
+</form>
+{% endblock %}

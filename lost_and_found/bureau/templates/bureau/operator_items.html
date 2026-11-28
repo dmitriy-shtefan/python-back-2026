@@ -1,0 +1,21 @@
+{% extends "bureau/base.html" %}
+
+{% block title %}Мої повідомлення{% endblock %}
+
+{% block content %}
+<h1>Мої повідомлення</h1>
+{% for message in messages %}
+  <p role="status">{{ message }}</p>
+{% endfor %}
+<ul class="cards">
+  {% for item in items %}
+    <li>
+      <h2>{{ item.name }}</h2>
+      <p>{{ item.place }} · {{ item.date|date:"d.m.Y" }}</p>
+      <a href="{% url 'edit_operator_item' item.pk %}">Редагувати</a>
+    </li>
+  {% empty %}
+    <li>Призначених повідомлень поки немає.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

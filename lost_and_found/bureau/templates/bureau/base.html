@@ -16,6 +16,16 @@
       <a href="{% url 'found' %}">Знахідки</a>
       <a href="{% url 'pickup' %}">Як забрати річ</a>
       <a href="{% url 'report_lost' %}">Повідомити про втрату</a>
+      <a href="{% url 'operator_items' %}">Мої повідомлення</a>
+      {% if user.is_authenticated %}
+        <span>{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="button" type="submit">Вийти</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Увійти</a>
+      {% endif %}
     </nav>
   </header>
   <main>
