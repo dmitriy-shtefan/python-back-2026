@@ -45,3 +45,22 @@ class LessonForm(forms.ModelForm):
         fields = ["title", "description"]
         labels = {"title": "Назва уроку", "description": "Матеріали уроку"}
         widgets = {"description": forms.Textarea(attrs={"rows": 8})}
+
+
+class CourseForm(forms.ModelForm):
+    class Meta:
+        model = Course
+        fields = [
+            "title",
+            "description",
+            "is_active",
+            "lessons_number",
+            "start_date"
+        ]
+        labels = {
+            "title": "Назва Курсу",
+            "description": "Опис Курсу",
+            "is_active": "Активний?",
+            "lessons_number": "Кількість Уроків",
+            "start_date": "Дата Початку"
+        }

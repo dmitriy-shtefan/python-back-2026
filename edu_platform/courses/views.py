@@ -1,14 +1,14 @@
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.decorators import login_required, permission_required, user_passes_test
 from django.db import IntegrityError, transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.html import format_html
 from django.views.generic import TemplateView
 
-from .forms import EnrolmentForm, LessonForm, TeacherQuestionForm
+from .forms import EnrolmentForm, LessonForm, TeacherQuestionForm, CourseForm
 from .models import Course, Enrolment, Lesson
-
+from .functions import is_teacher, is_student
 
 class AboutView(TemplateView):
     template_name = "about.html"
@@ -133,3 +133,27 @@ def my_courses(request):
         .order_by("-created_at", "-pk")
     )
     return render(request, "my_courses.html", {"enrolments": enrolments})
+
+
+@login_required
+@user_passes_test(is_teacher)
+def teacher_dashboard(request):
+    courses = Course.objects.filter(teacher=request.user)
+
+    return render(request, "teacher_dashboard.html", {"courses": courses})
+
+
+@login_required
+@user_passes_test(is_teacher)
+def course_create(request):
+    if request.method == "POST":
+        form = CourseForm(request.POST)
+        if form.is_valid():
+            course = form.save(commit=False)
+            course.teacher = request.user
+            course.save()
+            return redirect("teacher_dashboard")
+    else:
+        form = CourseForm()
+
+    return render(request, "create_course.html", {"form": form})

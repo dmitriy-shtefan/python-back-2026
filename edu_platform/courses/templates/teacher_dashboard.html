@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог курсів викладача{% endblock %}
+
+{% block content %}
+    <h1>Каталог курсів викладача</h1>
+
+    <p>
+        <a href="{% url 'course_create' %}">Створити Курс</a>
+    </p>
+
+    {% include "includes/course_cards.html" %}
+{% endblock %}

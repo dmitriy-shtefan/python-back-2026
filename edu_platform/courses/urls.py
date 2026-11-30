@@ -16,4 +16,6 @@ urlpatterns = [
     path("courses/<int:pk>/enroll/", views.enroll_course, name="course_enrolment"),
     path("courses/<int:pk>/lessons/new/", views.lesson_create, name="lesson_create"),
     path("my-courses/", views.my_courses, name="my_courses"),
+    path("teacher/dashboard/", views.teacher_dashboard, name="teacher_dashboard"),
+    path("courses/create/", views.course_create, name="course_create"),
 ]
