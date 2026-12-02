@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import api_views
 
 urlpatterns = [
     path("", views.index, name="index"),
@@ -18,4 +19,7 @@ urlpatterns = [
     path("my-courses/", views.my_courses, name="my_courses"),
     path("teacher/dashboard/", views.teacher_dashboard, name="teacher_dashboard"),
     path("courses/create/", views.course_create, name="course_create"),
+
+    # REST API URLS
+    path("api/courses/", api_views.courses_list, name="courses_list_api"),
 ]
