@@ -6,5 +6,5 @@ app = FastAPI()
 app.include_router(
     courses.router,
     prefix="/courses",
-    tags=["courses"]
+    tags=["Courses"]
 )

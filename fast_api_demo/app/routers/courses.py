@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from ..data import courses
-from ..schemas import Course
+from ..schemas import Course, CourseBase
 
 router = APIRouter()
 
@@ -16,3 +16,18 @@ def courses_detail(course_id: int):
             return course
 
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+
+
+@router.post("/", response_model=Course)
+def courses_create(course: CourseBase):
+
+    new_course = {
+        "id": len(courses) + 1,
+        "title": course.title,
+        "level": course.level,
+        "hours": course.hours,
+        "author": course.author,
+    }
+    courses.append(new_course)
+
+    return new_course
